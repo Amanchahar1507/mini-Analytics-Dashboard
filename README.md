@@ -1,12 +1,49 @@
-# React + Vite
+# 📊 Trading Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern **React + Vite + TailwindCSS** based dashboard to visualize trading analytics with smooth animations and interactive charts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- **Expand / Collapse Metrics Section**  
+  View detailed performance metrics like win rate, profit factor, Sharpe ratio, etc. with a clean animated expand/collapse effect.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Performance Metrics**  
+  Displays important KPIs such as:
+  - Win Rate
+  - Profit Factor
+  - Average Return
+  - Max Drawdown
+  - Total Trades
+  - Winning & Losing Trades
+  - Longest Win/Loss Streak
+  - Sharpe Ratio
+
+- **Interactive Charts (Recharts)**  
+  - 📈 **Line Chart:** P/L breakdown over trades  
+  - 📊 **Bar Chart:** Cumulative profit & loss  
+  - 🥧 **Pie Chart:** Winning vs Losing trades  
+
+- **Recent Trades Table**  
+  Shows the last 10 trades with symbol, date, and profit/loss.
+
+- **Modern UI/UX**  
+  - Built with **TailwindCSS** for responsive design  
+  - Smooth animations using **Framer Motion**  
+  - Glassmorphism card styles and hover effects  
+
+---
+
+## 🛠️ Tech Stack
+
+- [React](https://react.dev/) (Frontend Framework)  
+- [Vite](https://vitejs.dev/) (Build Tool)  
+- [TailwindCSS](https://tailwindcss.com/) (Styling)  
+- [Framer Motion](https://www.framer.com/motion/) (Animations)  
+- [Recharts](https://recharts.org/) (Charts & Graphs)  
+
+---
+
+
+
