@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { UpperMetrics, LowerSections } from "./components/Dashboard";
-import { AnimatePresence } from "framer-motion"; // ✅ only keep AnimatePresence
+import { AnimatePresence } from "framer-motion"; 
 
-// Dummy analytics data
+
 const dummyData = {
   winRate: 62.5,
   profitFactor: 1.8,
@@ -38,7 +38,7 @@ export default function App() {
   const [data, setData] = useState(null);
   const [expanded, setExpanded] = useState(false);
 
-  // mimic API call
+  
   useEffect(() => {
     setTimeout(() => setData(dummyData), 400);
   }, []);
@@ -58,7 +58,7 @@ export default function App() {
         📊 Trading Analytics Dashboard
       </h1>
 
-      {/* Button to expand metrics */}
+      
       {!expanded && (
         <div className="flex justify-center">
           <button
@@ -70,13 +70,13 @@ export default function App() {
         </div>
       )}
 
-      {/* ✅ Expanded Upper Metrics (only visible after click) */}
+      
       <AnimatePresence>
         {expanded && (
           <div>
             <UpperMetrics data={data} />
 
-            {/* Collapse button */}
+        
             <div className="flex justify-center mt-6">
               <button
                 onClick={() => setExpanded(false)}
@@ -89,7 +89,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* ✅ Always visible sections (charts + recent trades) */}
       <LowerSections data={data} />
     </div>
   );

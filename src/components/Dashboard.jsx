@@ -1,7 +1,6 @@
 import React from "react";
 import MetricCard from "./MetricCard";
 import RecentTrades from "./RecentTrades";
-import { motion } from "framer-motion";
 import PnLChart from "./PnLChart";
 import PnLBarChart from "./PnLBarChart";
 import {
@@ -12,6 +11,9 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+
+
+import { motion } from "framer-motion";
 
 const container = {
   hidden: { opacity: 0 },
@@ -25,7 +27,6 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-// ✅ Upper Metrics
 export function UpperMetrics({ data }) {
   return (
     <motion.div
@@ -35,16 +36,32 @@ export function UpperMetrics({ data }) {
       animate="show"
     >
       <motion.div variants={item}>
-        <MetricCard title="Win Rate (%)" value={`${data.winRate}%`} positive={data.winRate > 50} />
+        <MetricCard
+          title="Win Rate (%)"
+          value={`${data.winRate}%`}
+          positive={data.winRate > 50}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Profit Factor" value={data.profitFactor} positive={data.profitFactor >= 1} />
+        <MetricCard
+          title="Profit Factor"
+          value={data.profitFactor}
+          positive={data.profitFactor >= 1}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Average Return (%)" value={`${data.avgReturn}%`} positive={data.avgReturn > 0} />
+        <MetricCard
+          title="Average Return (%)"
+          value={`${data.avgReturn}%`}
+          positive={data.avgReturn > 0}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Max Drawdown (%)" value={`${data.maxDrawdown}%`} positive={data.maxDrawdown < 20} />
+        <MetricCard
+          title="Max Drawdown (%)"
+          value={`${data.maxDrawdown}%`}
+          positive={data.maxDrawdown < 20}
+        />
       </motion.div>
       <motion.div variants={item}>
         <MetricCard title="Total Trades" value={data.totalTrades} />
@@ -53,22 +70,36 @@ export function UpperMetrics({ data }) {
         <MetricCard title="Winning Trades" value={data.winningTrades} positive />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Losing Trades" value={data.losingTrades} positive={false} />
+        <MetricCard
+          title="Losing Trades"
+          value={data.losingTrades}
+          positive={false}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Longest Win Streak" value={data.longestWinStreak} />
+        <MetricCard
+          title="Longest Win Streak"
+          value={data.longestWinStreak}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Longest Loss Streak" value={data.longestLossStreak} />
+        <MetricCard
+          title="Longest Loss Streak"
+          value={data.longestLossStreak}
+        />
       </motion.div>
       <motion.div variants={item}>
-        <MetricCard title="Sharpe Ratio" value={data.sharpeRatio} positive={data.sharpeRatio > 1} />
+        <MetricCard
+          title="Sharpe Ratio"
+          value={data.sharpeRatio}
+          positive={data.sharpeRatio > 1}
+        />
       </motion.div>
     </motion.div>
   );
 }
 
-// ✅ Lower Sections (show BOTH charts)
+
 export function LowerSections({ data }) {
   const pieData = [
     { name: "Winning Trades", value: data.winningTrades },
@@ -78,21 +109,20 @@ export function LowerSections({ data }) {
 
   return (
     <div className="space-y-8">
-      {/* ✅ Show Bar Chart */}
+
       <PnLBarChart
         pnlData={data.pnlBreakdown}
         plCurrency={data.plCurrency}
         plPercent={data.plPercent}
       />
 
-      {/* ✅ Show Line Chart */}
       <PnLChart
         pnlData={data.pnlBreakdown}
         plCurrency={data.plCurrency}
         plPercent={data.plPercent}
       />
 
-      {/* ✅ Pie Chart */}
+
       <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg">
         <h2 className="text-xl font-bold mb-4 text-indigo-300">
           Winning vs Losing Trades
@@ -119,7 +149,7 @@ export function LowerSections({ data }) {
         </div>
       </div>
 
-      {/* ✅ Recent Trades */}
+    
       <RecentTrades trades={data.recentTrades} />
     </div>
   );
